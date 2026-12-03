@@ -1,0 +1,15 @@
+# Additional Python dependencies for SuperMimic (Tiangong3, Python 3.12).
+# Core simulator & PyTorch stack (torch 2.11, Isaac Lab, Newton, MuJoCo-Warp, Warp, OpenUSD)
+# is installed from IsaacLab/uv.lock by tools/setup.sh.
+mujoco==3.15.0
+mujoco-warp==3.15.0
+warp-lang==1.17.0
+onnx==1.22.0
+onnxruntime
+onnxscript
+trimesh==4.11.1
+scipy==1.17.0
+tensordict==0.14.2
+tensorboard==2.21.0
+matplotlib
+pillow

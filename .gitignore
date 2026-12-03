@@ -1,0 +1,77 @@
+# Python & build artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+*.egg-info/
+/build/
+/dist/
+
+# Editor & OS files
+.history/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Credentials & local env
+/.aws/
+.env
+.env.*
+!.env.example
+
+# Runtime caches & external checkouts
+.cache/
+/IsaacLab/
+
+# Motion datasets (keep Tiangong3 assets and demo motion tracked in git)
+/data/*
+!/data/tiangong3_urdf-V3/
+!/data/tiangong3_generated_v3/
+!/data/tiangong3_usd_v3/
+!/data/motions/
+/data/motions/*
+!/data/motions/new_island_k_end4412_slow0p8.npz
+/motions/
+*.npz
+!/data/motions/new_island_k_end4412_slow0p8.npz
+*.npz.metadata.json
+*.npy
+*.pkl
+
+# Training logs, checkpoints & ONNX exports (keep bundled pretrained checkpoint tracked)
+/logs/*
+!/logs/tiangong3_tracking/
+/logs/tiangong3_tracking/*
+!/logs/tiangong3_tracking/pretrained/
+/logs/tiangong3_tracking/pretrained/*
+!/logs/tiangong3_tracking/pretrained/ckpt_050000.pt
+/exported_onnx/
+/onnx_export_*/
+/outputs/
+/results/
+*.log
+*.pt
+!/logs/tiangong3_tracking/pretrained/ckpt_050000.pt
+*.pth
+*.ckpt
+*.onnx
+*.onnx.data
+**/events.out.tfevents.*
+
+# Media & temporary outputs
+*.mp4
+*.webm
+*.avi
+*.mov
+*.pdf
+
+# Local generated expanded collision meshes
+data/tiangong3_urdf-V3/meshes_collision_expanded/
+data/tiangong3_urdf-V3/urdf/*_expanded_*.urdf

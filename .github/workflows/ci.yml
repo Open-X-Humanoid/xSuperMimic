@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Shell syntax check
+        run: bash -n sm_native.sh tools/setup.sh
+      - name: Python bytecode compilation check
+        run: python -m py_compile supermimic/*.py tools/*.py
+      - name: Validate task config and robot URDF/MJCF assets
+        run: |
+          python - <<'EOF'
+          import os, xml.etree.ElementTree as ET
+          from supermimic.train_cfg import TASK, TASKS
+          assert TASK in TASKS and TASKS[TASK].run.robot == "tiangong3"
+          root = ET.parse("data/tiangong3_urdf-V3/urdf/tiangong3.urdf").getroot()
+          for m in root.findall(".//mesh"):
+              p = os.path.normpath(os.path.join("data/tiangong3_urdf-V3/urdf", m.get("filename")))
+              assert os.path.isfile(p), f"Missing mesh: {p}"
+          print("Task config and URDF mesh check OK")
+          EOF
